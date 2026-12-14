@@ -1,0 +1,33 @@
+flowchart LR
+    subgraph shared["Shared hierarchy"]
+        Region["<b>Region</b><br/>code, name"]
+        ICB["<b>ICB</b><br/>code, name"]
+        Provider["<b>Provider</b> (also :AcuteTrust if in corridor care file)<br/>code, name, providerType, hasCorridorData"]
+    end
+
+    subgraph cc["Corridor care (NHS England)"]
+        Day["<b>Day</b><br/>date"]
+        Month["<b>Month</b><br/>month"]
+    end
+
+    subgraph rtt["Referral to Treatment waiting list"]
+        Specialty["<b>Specialty</b><br/>code, name"]
+        Commissioner["<b>Commissioner</b><br/>code, name"]
+    end
+
+    ICB -->|IN_REGION| Region
+    Provider -->|IN_ICB| ICB
+    Commissioner -->|IN_ICB| ICB
+
+    Provider -->|"REPORTED_ON<br/>ed, bedAdult, bedPaeds, bedTotal"| Day
+    Provider -->|"MONTHLY_AVERAGE<br/>ed, bedAdult, bedPaeds, bedTotal"| Month
+
+    Provider -->|"WAITING_FOR<br/>month, total, within18, over18, over52, over104, unknownClock"| Specialty
+    Commissioner -->|"REFERS_TO<br/>month, total, over18, over52"| Provider
+
+    classDef hier fill:#f1f3f5,stroke:#495057,color:#212529
+    classDef corridor fill:#e7f0fb,stroke:#0b5cad,color:#0b2a4a
+    classDef waiting fill:#fdf0e3,stroke:#b35c00,color:#4a2600
+    class Region,ICB,Provider hier
+    class Day,Month corridor
+    class Specialty,Commissioner waiting

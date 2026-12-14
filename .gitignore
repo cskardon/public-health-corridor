@@ -1,0 +1,7 @@
+.env
+.venv/
+__pycache__/
+
+# NHS England downloads and the cleaned CSVs built from them: rebuild with preprocess.py, do not commit
+raw/
+data/
